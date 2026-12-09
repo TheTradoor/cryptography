@@ -2080,7 +2080,10 @@ version = "0.1.0"
 dependencies = [
  "bytemuck",
  "bytemuck_derive",
+ "criterion",
+ "curve25519-dalek",
  "hex-literal",
+ "proptest",
  "solana-ed25519",
 ]
 

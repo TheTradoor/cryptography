@@ -18,4 +18,11 @@ bytemuck_derive = { workspace = true }
 solana-ed25519 = { workspace = true, features = ["alloc"] }
 
 [dev-dependencies]
+criterion = { workspace = true }
+curve25519-dalek = { workspace = true }
 hex-literal = { workspace = true }
+proptest = { workspace = true }
+
+[[bench]]
+name = "compressed_ops"
+harness = false

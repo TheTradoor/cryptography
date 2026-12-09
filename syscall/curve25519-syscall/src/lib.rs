@@ -9,6 +9,9 @@
 //! client. Solana programs or other downstream projects should use the
 //! `solana-curve25519` crate in the `solana-sdk` instead.
 //!
+//! Inputs to these syscalls are public. Edwards validation and point addition and
+//! subtraction use variable-time compressed-point operations.
+//!
 //! # Supported Operations
 //!
 //! - **Validation**: Checks that an encoding decompresses to a point.

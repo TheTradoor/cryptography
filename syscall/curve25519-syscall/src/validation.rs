@@ -1,11 +1,14 @@
-use crate::{
-    encoding::{PodEdwardsPoint, PodRistrettoPoint},
-    Version,
+use {
+    crate::{
+        encoding::{PodEdwardsPoint, PodRistrettoPoint},
+        Version,
+    },
+    solana_ed25519::edwards::CompressedEdwardsY,
 };
 
 /// Validates that an encoding decompresses to a point on the Edwards curve.
 pub fn curve25519_edwards_point_validation(_version: Version, point: &PodEdwardsPoint) -> bool {
-    point.decompress().is_some()
+    CompressedEdwardsY(point.0).is_valid_vartime()
 }
 
 /// Validates that an encoding decompresses to a Ristretto point.

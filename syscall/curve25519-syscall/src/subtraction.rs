@@ -1,6 +1,9 @@
-use crate::{
-    encoding::{PodEdwardsPoint, PodRistrettoPoint},
-    Version,
+use {
+    crate::{
+        encoding::{PodEdwardsPoint, PodRistrettoPoint},
+        Version,
+    },
+    solana_ed25519::{edwards::CompressedEdwardsY, ristretto::CompressedRistretto},
 };
 
 /// Performs point subtraction on the Edwards curve: `P1 - P2`.
@@ -11,11 +14,9 @@ pub fn curve25519_edwards_subtraction(
     left_point: &PodEdwardsPoint,
     right_point: &PodEdwardsPoint,
 ) -> Option<PodEdwardsPoint> {
-    let left_point = left_point.decompress()?;
-    let right_point = right_point.decompress()?;
-
-    let result = left_point - right_point;
-    Some(PodEdwardsPoint::compress(&result))
+    let result =
+        CompressedEdwardsY(left_point.0).sub_vartime(&CompressedEdwardsY(right_point.0))?;
+    Some(PodEdwardsPoint(result.to_bytes()))
 }
 
 /// Performs point subtraction on the Ristretto group: `P1 - P2`.
@@ -26,11 +27,9 @@ pub fn curve25519_ristretto_subtraction(
     left_point: &PodRistrettoPoint,
     right_point: &PodRistrettoPoint,
 ) -> Option<PodRistrettoPoint> {
-    let left_point = left_point.decompress()?;
-    let right_point = right_point.decompress()?;
-
-    let result = left_point - right_point;
-    Some(PodRistrettoPoint::compress(&result))
+    let result =
+        CompressedRistretto(left_point.0).sub_vartime(&CompressedRistretto(right_point.0))?;
+    Some(PodRistrettoPoint(result.to_bytes()))
 }
 
 #[cfg(test)]
